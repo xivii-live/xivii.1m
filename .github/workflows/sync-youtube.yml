@@ -1,0 +1,73 @@
+name: Sync YouTube Channel
+
+on:
+  schedule:
+    # Runs automatically every hour (at minute 17 to avoid top-of-hour load)
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.run_sync.outputs.changed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch latest YouTube data
+        id: run_sync
+        env:
+          # Optional: add YOUTUBE_API_KEY in Repo Settings -> Secrets and variables -> Actions
+          # for exact live subscribers, views, likes, durations, and all uploads.
+          # Without it, the script automatically uses YouTube's free public RSS feed.
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python scripts/update_channel.py
+
+      - name: Commit updated channel data
+        if: steps.run_sync.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/channel.json
+          git commit -m "chore: auto-sync YouTube channel data (${{ steps.run_sync.outputs.source }})"
+          git push
+
+  deploy:
+    needs: sync
+    # Pushes from GITHUB_TOKEN don't trigger deploy.yml, so redeploy Pages directly here.
+    if: needs.sync.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: "pages"
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload static site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
