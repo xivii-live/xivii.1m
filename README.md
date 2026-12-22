@@ -6,7 +6,7 @@ A fast, zero-build monochrome dark glassmorphism website built for the **XiVii F
 
 - **Responsive monochrome dark glassmorphism UI** (inspired by `cfg-tamilan.github.io/Portfolio`)
 - **Live channel data** from `@xivii.1m`:
-  - Channel avatar, bio, `1.07K` subscribers milestone, `9.6K+` channel views, and `1,043+` likes
+  - Channel avatar, bio, rounded subscriber count, live channel views, and likes
   - All 7 Shorts with category filters (`All`, `Solo Leveling`, `JJK`, `Dragon Ball`, `MHA`, `Marvel`) and sorting (`Newest`, `Most Viewed`, `Most Liked`)
   - Built-in **YouTube Shorts Player Modal** with keyboard controls (`Esc`, `←`, `→`) and direct YouTube links
   - Animated circular progress rings (`My Journey`), Paid Edits &amp; Collab workflow, FAQ accordion, and Contact/Share/Copy buttons
@@ -38,8 +38,9 @@ xivii-1m/
 Your repo includes **[`.github/workflows/sync-youtube.yml`](.github/workflows/sync-youtube.yml)** which runs **every hour automatically** on GitHub Actions (free), checks YouTube for changes, updates `data/channel.json`, commits it, and redeploys GitHub Pages — **zero manual editing required**.
 
 ### Mode 1: Works Automatically (No Setup Needed)
-Out of the box (without any API key), the workflow reads the rounded subscriber count shown on YouTube's public channel page and uses its official RSS feed for channel `UCzBTJgCoaaUBXzI1cnOZlTQ`:
+Out of the box (without any API key), the workflow reads the subscriber and total view counts shown on YouTube's public About page, and uses its official RSS feed for channel `UCzBTJgCoaaUBXzI1cnOZlTQ`:
 - Refreshes the **rounded subscriber count** (for example, `1.06K`; YouTube does not expose an exact count here)
+- Refreshes the **total channel views**
 - Automatically adds **new uploads** (title, thumbnail, date, category filter pill)
 - Updates **view counts** on recent uploads
 

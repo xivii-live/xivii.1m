@@ -218,6 +218,13 @@ def parse_public_subscriber_count(html: str) -> int | None:
         html,
         flags=re.IGNORECASE,
     )
+    labels.extend(
+        re.findall(
+            r'"subscriberCountText"\s*:\s*"([^"]+)"',
+            html,
+            flags=re.IGNORECASE,
+        )
+    )
     for label in labels:
         match = re.search(
             r"(?P<count>\d[\d,.]*)\s*(?P<unit>thousand|million|billion|[kmb])?\s+subscribers",
@@ -245,31 +252,59 @@ def parse_public_subscriber_count(html: str) -> int | None:
     return None
 
 
-def sync_public_subscriber_count(data: dict, channel_id: str) -> dict:
+def parse_public_total_views(html: str) -> int | None:
+    labels = re.findall(
+        r'"viewCountText"\s*:\s*"([^"]+)"',
+        html,
+        flags=re.IGNORECASE,
+    )
+    for label in labels:
+        match = re.search(r"(?P<count>\d[\d,.]*)\s+views", label, flags=re.IGNORECASE)
+        if match:
+            return int(match.group("count").replace(",", "").replace(".", ""))
+    return None
+
+
+def sync_public_channel_stats(data: dict, channel_id: str) -> dict:
     updated = copy.deepcopy(data)
-    channel_url = f"https://www.youtube.com/channel/{channel_id}"
+    channel_url = f"https://www.youtube.com/channel/{channel_id}/about"
     try:
         html = http_get_text(channel_url)
     except (urllib.error.HTTPError, urllib.error.URLError) as exc:
-        print(f"Warning: Could not refresh public subscriber count: {exc}", file=sys.stderr)
+        print(f"Warning: Could not refresh public channel stats: {exc}", file=sys.stderr)
         return updated
 
     subscribers = parse_public_subscriber_count(html)
-    if subscribers is None:
+    stats = updated["channel"]["stats"]
+    if subscribers is not None:
+        stats["subscribers"] = format_compact(subscribers)
+        stats["subscribersNumeric"] = subscribers
+        stats["subscribersRingPercent"] = compute_ring_percent(
+            subscribers, [1_500, 2_000, 5_000, 10_000, 25_000, 50_000, 100_000, 1_000_000]
+        )
+        updated["channel"]["milestoneLabel"] = update_milestone_label(subscribers)
+        print(f"Updated public subscriber count: {stats['subscribers']}")
+    else:
         print(
             "Warning: YouTube did not expose a subscriber count; keeping the saved count.",
             file=sys.stderr,
         )
-        return updated
 
-    stats = updated["channel"]["stats"]
-    stats["subscribers"] = format_compact(subscribers)
-    stats["subscribersNumeric"] = subscribers
-    stats["subscribersRingPercent"] = compute_ring_percent(
-        subscribers, [1_500, 2_000, 5_000, 10_000, 25_000, 50_000, 100_000, 1_000_000]
-    )
-    updated["channel"]["milestoneLabel"] = update_milestone_label(subscribers)
-    print(f"Updated public subscriber count: {stats['subscribers']}")
+    total_views = parse_public_total_views(html)
+    if total_views is not None:
+        stats["totalViews"] = format_views_label(total_views) + (
+            "+" if total_views >= 1_000 else ""
+        )
+        stats["totalViewsNumeric"] = total_views
+        stats["totalViewsRingPercent"] = compute_ring_percent(
+            total_views, [15_000, 25_000, 50_000, 100_000, 250_000, 500_000, 1_000_000]
+        )
+        print(f"Updated public channel views: {total_views:,}")
+    else:
+        print(
+            "Warning: YouTube did not expose total channel views; keeping the saved count.",
+            file=sys.stderr,
+        )
     return updated
 
 
@@ -551,7 +586,7 @@ def main() -> int:
     else:
         print("Syncing via public YouTube RSS feed (no API key set)...")
         updated = sync_via_rss(original, channel_id)
-        updated = sync_public_subscriber_count(updated, channel_id)
+        updated = sync_public_channel_stats(updated, channel_id)
 
     changed = data_without_timestamp(original) != data_without_timestamp(updated)
     if changed:
