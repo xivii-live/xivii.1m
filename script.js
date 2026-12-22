@@ -23,7 +23,7 @@ const DEFAULT_CHANNEL_DATA = {
       subscribers: '1.06K',
       subscribersNumeric: 1060,
       subscribersRingPercent: 71,
-      totalViews: '10.9K+',
+      totalViews: '10,939',
       totalViewsNumeric: 10939,
       totalViewsRingPercent: 73,
       totalLikes: '1K+',

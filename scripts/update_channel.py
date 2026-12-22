@@ -292,9 +292,7 @@ def sync_public_channel_stats(data: dict, channel_id: str) -> dict:
 
     total_views = parse_public_total_views(html)
     if total_views is not None:
-        stats["totalViews"] = format_views_label(total_views) + (
-            "+" if total_views >= 1_000 else ""
-        )
+        stats["totalViews"] = f"{total_views:,}"
         stats["totalViewsNumeric"] = total_views
         stats["totalViewsRingPercent"] = compute_ring_percent(
             total_views, [15_000, 25_000, 50_000, 100_000, 250_000, 500_000, 1_000_000]
@@ -434,7 +432,7 @@ def sync_via_api(data: dict, api_key: str, channel_id: str) -> dict:
         "subscribersRingPercent": compute_ring_percent(
             subs, [1_500, 2_000, 5_000, 10_000, 25_000, 50_000, 100_000, 1_000_000]
         ),
-        "totalViews": format_views_label(total_views) + ("+" if total_views >= 1_000 else ""),
+        "totalViews": f"{total_views:,}",
         "totalViewsNumeric": total_views,
         "totalViewsRingPercent": compute_ring_percent(
             total_views, [15_000, 25_000, 50_000, 100_000, 250_000, 500_000, 1_000_000]
