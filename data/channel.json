@@ -22,9 +22,9 @@
       "totalViewsNumeric": 10939,
       "totalViewsRingPercent": 73,
       "totalLikes": "1K+",
-      "totalLikesNumeric": 1047,
+      "totalLikesNumeric": 1048,
       "totalLikesRingPercent": 70,
-      "videoCount": 7
+      "videoCount": 8
     },
     "socials": {
       "youtube": "https://www.youtube.com/@xivii.1m",
@@ -33,12 +33,32 @@
       "email": "y.bala2.in@gmail.com"
     }
   },
-  "updatedAt": "2026-12-22T12:11:00Z",
+  "updatedAt": "2026-12-22T13:19:59Z",
   "syncSource": "youtube-rss",
   "excludedVideoIds": [
     "fQyB2XQ0is0"
   ],
   "videos": [
+    {
+      "id": "Y6bNrn2mROM",
+      "title": "Solo Leveling",
+      "rawTitle": "Solo Leveling ❤️‍🔥📈 #anime #sololeveling #amv #amvedit #animeedit #trending #viral #aura #gojo",
+      "series": "Solo Leveling",
+      "category": "solo-leveling",
+      "views": 4,
+      "viewsLabel": "4",
+      "likes": 1,
+      "duration": "Short",
+      "publishedAt": "2026-12-22",
+      "publishedLabel": "Dec 22, 2026",
+      "badge": "Latest",
+      "tags": [
+        "#anime",
+        "#sololeveling",
+        "#amv",
+        "#amvedit"
+      ]
+    },
     {
       "id": "NqUT2FRE2CM",
       "title": "Jujutsu Kaisen — Sukuna, Yuji & Gojo",
@@ -51,7 +71,7 @@
       "duration": "0:18",
       "publishedAt": "2026-12-18",
       "publishedLabel": "Dec 18, 2026",
-      "badge": "Latest",
+      "badge": "",
       "tags": [
         "#jjk",
         "#sukuna",
