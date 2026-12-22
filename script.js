@@ -20,9 +20,9 @@ const DEFAULT_CHANNEL_DATA = {
     milestonePostUrl: 'https://www.youtube.com/post/UgkxkKt58My2wrxXk-R0AeGX48xXO48vsWM1',
     milestoneLabel: '1,000+ Subscribers',
     stats: {
-      subscribers: '1.07K',
-      subscribersNumeric: 1070,
-      subscribersRingPercent: 88,
+      subscribers: '1.06K',
+      subscribersNumeric: 1060,
+      subscribersRingPercent: 71,
       totalViews: '9.6K+',
       totalViewsNumeric: 9604,
       totalViewsRingPercent: 82,
@@ -234,7 +234,7 @@ function hydrateChannelInfo(data) {
   const heroMilestone = $('#hero-milestone');
   const syncStatus = $('#sync-status');
 
-  const videoCount = channel.stats.videoCount || videos.length;
+  const videoCount = videos.length;
   if (statSubsMini) statSubsMini.textContent = channel.stats.subscribers;
   if (statViewsMini) statViewsMini.textContent = channel.stats.totalViews;
   if (statVideosMini) statVideosMini.textContent = String(videoCount);
@@ -278,7 +278,7 @@ function hydrateChannelInfo(data) {
         data.syncSource === 'youtube-api'
           ? 'Auto-synced via YouTube API'
           : data.syncSource === 'youtube-rss'
-            ? 'Auto-synced via YouTube RSS'
+            ? 'Auto-synced from YouTube'
             : 'Synced';
       syncStatus.textContent = `${modeLabel} · ${formatted}`;
       syncStatus.hidden = false;
@@ -287,6 +287,29 @@ function hydrateChannelInfo(data) {
 
   const yearEl = $('#year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+}
+
+function hydrateFeaturedEdit(data) {
+  const feature = $('#hero-feature');
+  const video = data.videos[0];
+  if (!feature || !video) {
+    feature?.setAttribute('hidden', '');
+    return;
+  }
+
+  const image = $('#hero-feature-image');
+  feature.href = `https://www.youtube.com/shorts/${encodeURIComponent(video.id)}`;
+  feature.setAttribute('aria-label', `Watch ${video.title} on YouTube`);
+  $('#hero-feature-series').textContent = video.series || 'Anime edit';
+  $('#hero-feature-title').textContent = video.title || 'The latest from XiVii FFx';
+  $('#hero-feature-views').textContent = `${video.viewsLabel || formatNumber(video.views || 0)} views`;
+  $('#hero-feature-date').textContent = video.publishedLabel || '';
+
+  if (image) {
+    image.dataset.videoId = video.id;
+    image.src = `https://i.ytimg.com/vi/${encodeURIComponent(video.id)}/frame0.jpg`;
+    image.addEventListener('error', () => handleThumbError(image, video.id));
+  }
 }
 
 /* Dynamically build filter pills from categories present in data.videos */
@@ -787,7 +810,10 @@ async function init() {
   setupParticles();
 
   appData = await loadChannelData();
+  const excludedVideoIds = new Set(appData.excludedVideoIds || []);
+  appData.videos = appData.videos.filter((video) => !excludedVideoIds.has(video.id));
   hydrateChannelInfo(appData);
+  hydrateFeaturedEdit(appData);
   renderFilters();
   renderEdits();
 }

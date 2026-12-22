@@ -37,13 +37,14 @@ xivii-1m/
 
 Your repo includes **[`.github/workflows/sync-youtube.yml`](.github/workflows/sync-youtube.yml)** which runs **every hour automatically** on GitHub Actions (free), checks YouTube for changes, updates `data/channel.json`, commits it, and redeploys GitHub Pages — **zero manual editing required**.
 
-### Mode 1: Works Automatically (No Setup Needed — RSS Feed)
-Out of the box (without any API key), the workflow uses YouTube's official public RSS feed for channel `UCzBTJgCoaaUBXzI1cnOZlTQ`:
+### Mode 1: Works Automatically (No Setup Needed)
+Out of the box (without any API key), the workflow reads the rounded subscriber count shown on YouTube's public channel page and uses its official RSS feed for channel `UCzBTJgCoaaUBXzI1cnOZlTQ`:
+- Refreshes the **rounded subscriber count** (for example, `1.06K`; YouTube does not expose an exact count here)
 - Automatically adds **new uploads** (title, thumbnail, date, category filter pill)
 - Updates **view counts** on recent uploads
 
-### Mode 2: Full Live Sync (Recommended — Exact Subs, Views, Likes &amp; Durations)
-To also auto-update **exact subscriber count, total channel views, video likes, video durations, and avatar**, add a free **YouTube Data API v3** key once (takes ~3 minutes):
+### Mode 2: Full Live Sync (Optional — Exact Subs, Views, Likes &amp; Durations)
+To auto-update **exact subscriber count, total channel views, video likes, video durations, and avatar**, add a free **YouTube Data API v3** key once (takes ~3 minutes):
 
 1. Open [Google Cloud Console](https://console.cloud.google.com/) and create/select a project.
 2. Go to **APIs &amp; Services → Library**, search for **YouTube Data API v3**, and click **Enable**.
@@ -56,7 +57,7 @@ To also auto-update **exact subscriber count, total channel views, video likes, 
 5. Also in GitHub repo **Settings → Actions → General → Workflow permissions**, select **Read and write permissions** and click **Save** (so the sync bot can commit updated `data/channel.json`).
 6. Go to the **Actions** tab → **Sync YouTube Channel** → **Run workflow** to test immediately!
 
-After that, your website updates itself every hour whenever you post a new video, gain subscribers, or get new views and likes. New anime series (like Naruto, One Piece, Demon Slayer, etc.) automatically get their own filter button too!
+After that, your website updates itself every hour whenever you post a new video, gain subscribers, or get new views and likes. Without an API key, the public page can still refresh the rounded subscriber count. New anime series (like Naruto, One Piece, Demon Slayer, etc.) automatically get their own filter button too!
 
 ## How to Host on GitHub Pages (Free)
 
@@ -92,6 +93,8 @@ After that, your website updates itself every hour whenever you post a new video
 ## How to Add a New YouTube Short
 
 Open `data/channel.json` and add a new object to the top of the `"videos"` array (grab the 11-character ID from `youtube.com/shorts/VIDEO_ID`):
+
+To keep a video off the website even after automatic sync, add its ID to the `excludedVideoIds` array in `data/channel.json`.
 
 ```json
 {

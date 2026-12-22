@@ -30,7 +30,8 @@ jobs:
         env:
           # Optional: add YOUTUBE_API_KEY in Repo Settings -> Secrets and variables -> Actions
           # for exact live subscribers, views, likes, durations, and all uploads.
-          # Without it, the script automatically uses YouTube's free public RSS feed.
+          # Without it, the script reads rounded subscribers from the public channel
+          # page and uses YouTube's free public RSS feed for recent uploads.
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python scripts/update_channel.py
 

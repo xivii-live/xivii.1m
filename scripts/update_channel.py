@@ -22,6 +22,7 @@ import os
 import pathlib
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -55,8 +56,16 @@ def http_get_text(url: str, timeout: int = 20) -> str:
             "Accept": "application/json, application/atom+xml, text/xml;q=0.9, */*;q=0.8",
         },
     )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read().decode("utf-8", errors="replace")
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read().decode("utf-8", errors="replace")
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (429, 500, 502, 503, 504) or attempt == 2:
+                raise
+            time.sleep(2**attempt)
+
+    raise RuntimeError(f"Unable to fetch {url} after retries.")
 
 
 def api_get_json(endpoint: str, params: dict[str, str]) -> dict:
@@ -203,6 +212,67 @@ def update_milestone_label(subs: int) -> str:
     return f"{subs:,} Subscribers"
 
 
+def parse_public_subscriber_count(html: str) -> int | None:
+    labels = re.findall(
+        r'"accessibilityLabel"\s*:\s*"([^"]*subscribers[^"]*)"',
+        html,
+        flags=re.IGNORECASE,
+    )
+    for label in labels:
+        match = re.search(
+            r"(?P<count>\d[\d,.]*)\s*(?P<unit>thousand|million|billion|[kmb])?\s+subscribers",
+            label,
+            flags=re.IGNORECASE,
+        )
+        if not match:
+            continue
+
+        number = match.group("count")
+        unit = (match.group("unit") or "").lower()
+        if unit:
+            value = float(number.replace(",", "."))
+            multiplier = {
+                "k": 1_000,
+                "thousand": 1_000,
+                "m": 1_000_000,
+                "million": 1_000_000,
+                "b": 1_000_000_000,
+                "billion": 1_000_000_000,
+            }[unit]
+            return round(value * multiplier)
+
+        return int(number.replace(",", "").replace(".", ""))
+    return None
+
+
+def sync_public_subscriber_count(data: dict, channel_id: str) -> dict:
+    updated = copy.deepcopy(data)
+    channel_url = f"https://www.youtube.com/channel/{channel_id}"
+    try:
+        html = http_get_text(channel_url)
+    except (urllib.error.HTTPError, urllib.error.URLError) as exc:
+        print(f"Warning: Could not refresh public subscriber count: {exc}", file=sys.stderr)
+        return updated
+
+    subscribers = parse_public_subscriber_count(html)
+    if subscribers is None:
+        print(
+            "Warning: YouTube did not expose a subscriber count; keeping the saved count.",
+            file=sys.stderr,
+        )
+        return updated
+
+    stats = updated["channel"]["stats"]
+    stats["subscribers"] = format_compact(subscribers)
+    stats["subscribersNumeric"] = subscribers
+    stats["subscribersRingPercent"] = compute_ring_percent(
+        subscribers, [1_500, 2_000, 5_000, 10_000, 25_000, 50_000, 100_000, 1_000_000]
+    )
+    updated["channel"]["milestoneLabel"] = update_milestone_label(subscribers)
+    print(f"Updated public subscriber count: {stats['subscribers']}")
+    return updated
+
+
 def sync_via_api(data: dict, api_key: str, channel_id: str) -> dict:
     updated = copy.deepcopy(data)
     existing_by_id = {v["id"]: v for v in data.get("videos", [])}
@@ -310,6 +380,8 @@ def sync_via_api(data: dict, api_key: str, channel_id: str) -> dict:
                 }
             )
 
+    excluded_video_ids = set(data.get("excludedVideoIds", []))
+    videos = [video for video in videos if video["id"] not in excluded_video_ids]
     videos.sort(key=lambda x: str(x.get("publishedAt", "")), reverse=True)
     assign_badges(videos)
     updated["videos"] = videos
@@ -426,7 +498,11 @@ def sync_via_rss(data: dict, channel_id: str) -> dict:
                 "tags": extract_tags(raw_title, series),
             }
 
-    videos = list(existing_by_id.values())
+    excluded_video_ids = set(data.get("excludedVideoIds", []))
+    videos = [
+        video for video in existing_by_id.values()
+        if video["id"] not in excluded_video_ids
+    ]
     videos.sort(key=lambda x: str(x.get("publishedAt", "")), reverse=True)
     assign_badges(videos)
     updated["videos"] = videos
@@ -475,6 +551,7 @@ def main() -> int:
     else:
         print("Syncing via public YouTube RSS feed (no API key set)...")
         updated = sync_via_rss(original, channel_id)
+        updated = sync_public_subscriber_count(updated, channel_id)
 
     changed = data_without_timestamp(original) != data_without_timestamp(updated)
     if changed:
