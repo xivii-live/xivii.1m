@@ -22,9 +22,9 @@
       "totalViewsNumeric": 11274,
       "totalViewsRingPercent": 75,
       "totalLikes": "1K+",
-      "totalLikesNumeric": 1079,
+      "totalLikesNumeric": 1081,
       "totalLikesRingPercent": 72,
-      "videoCount": 9
+      "videoCount": 10
     },
     "socials": {
       "youtube": "https://www.youtube.com/@xivii.1m",
@@ -33,7 +33,7 @@
       "email": "y.bala2.in@gmail.com"
     }
   },
-  "updatedAt": "2026-12-26T14:50:27Z",
+  "updatedAt": "2026-12-26T15:48:51Z",
   "syncSource": "youtube-rss",
   "excludedVideoIds": [
     "fQyB2XQ0is0"
@@ -60,14 +60,34 @@
       ]
     },
     {
+      "id": "jw2QWTR_sLw",
+      "title": "Demonslayer AMV edit",
+      "rawTitle": "Demonslayer AMV edit ❤️‍🔥✨ #anime #amv #amvedit #akaza #kokushibo #tanjiro #nezuko #demonslayer",
+      "series": "Demon Slayer",
+      "category": "demon-slayer",
+      "views": 15,
+      "viewsLabel": "15",
+      "likes": 1,
+      "duration": "Short",
+      "publishedAt": "2026-12-26",
+      "publishedLabel": "Dec 26, 2026",
+      "badge": "",
+      "tags": [
+        "#anime",
+        "#amv",
+        "#amvedit",
+        "#akaza"
+      ]
+    },
+    {
       "id": "Y6bNrn2mROM",
       "title": "Solo Leveling",
       "rawTitle": "Solo Leveling ❤️‍🔥📈 #anime #sololeveling #amv #amvedit #animeedit #trending #viral #aura #gojo",
       "series": "Solo Leveling",
       "category": "solo-leveling",
-      "views": 532,
-      "viewsLabel": "532",
-      "likes": 31,
+      "views": 543,
+      "viewsLabel": "543",
+      "likes": 32,
       "duration": "Short",
       "publishedAt": "2026-12-22",
       "publishedLabel": "Dec 22, 2026",
