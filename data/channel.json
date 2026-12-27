@@ -18,13 +18,13 @@
       "subscribers": "1.07K",
       "subscribersNumeric": 1070,
       "subscribersRingPercent": 71,
-      "totalViews": "11,274",
-      "totalViewsNumeric": 11274,
-      "totalViewsRingPercent": 75,
+      "totalViews": "11,868",
+      "totalViewsNumeric": 11868,
+      "totalViewsRingPercent": 79,
       "totalLikes": "1K+",
       "totalLikesNumeric": 1081,
       "totalLikesRingPercent": 72,
-      "videoCount": 10
+      "videoCount": 11
     },
     "socials": {
       "youtube": "https://www.youtube.com/@xivii.1m",
@@ -33,12 +33,32 @@
       "email": "y.bala2.in@gmail.com"
     }
   },
-  "updatedAt": "2026-12-26T20:51:00Z",
+  "updatedAt": "2026-12-27T04:05:28Z",
   "syncSource": "youtube-rss",
   "excludedVideoIds": [
     "fQyB2XQ0is0"
   ],
   "videos": [
+    {
+      "id": "UfvgqWn1flo",
+      "title": "Tanjiro",
+      "rawTitle": "Tanjiro 💥📈 #amv #anime #amvedit #tanjiro #demonslayer #nezuko",
+      "series": "Demon Slayer",
+      "category": "demon-slayer",
+      "views": 0,
+      "viewsLabel": "0",
+      "likes": 0,
+      "duration": "Short",
+      "publishedAt": "2026-12-27",
+      "publishedLabel": "Dec 27, 2026",
+      "badge": "Latest",
+      "tags": [
+        "#amv",
+        "#anime",
+        "#amvedit",
+        "#tanjiro"
+      ]
+    },
     {
       "id": "pGpG0ch8Pvk",
       "title": "Gojo Vs. Sukuna AMV Edit",
@@ -51,7 +71,7 @@
       "duration": "Short",
       "publishedAt": "2026-12-26",
       "publishedLabel": "Dec 26, 2026",
-      "badge": "Latest",
+      "badge": "",
       "tags": [
         "#gojo",
         "#sukuna",
@@ -65,8 +85,8 @@
       "rawTitle": "Demonslayer AMV edit ❤️‍🔥✨ #anime #amv #amvedit #akaza #kokushibo #tanjiro #nezuko #demonslayer",
       "series": "Demon Slayer",
       "category": "demon-slayer",
-      "views": 56,
-      "viewsLabel": "56",
+      "views": 263,
+      "viewsLabel": "263",
       "likes": 1,
       "duration": "Short",
       "publishedAt": "2026-12-26",
