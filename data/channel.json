@@ -18,13 +18,13 @@
       "subscribers": "1.07K",
       "subscribersNumeric": 1070,
       "subscribersRingPercent": 71,
-      "totalViews": "12,455",
-      "totalViewsNumeric": 12455,
-      "totalViewsRingPercent": 83,
+      "totalViews": "12,739",
+      "totalViewsNumeric": 12739,
+      "totalViewsRingPercent": 85,
       "totalLikes": "1.1K+",
-      "totalLikesNumeric": 1105,
+      "totalLikesNumeric": 1107,
       "totalLikesRingPercent": 74,
-      "videoCount": 11
+      "videoCount": 13
     },
     "socials": {
       "youtube": "https://www.youtube.com/@xivii.1m",
@@ -33,12 +33,52 @@
       "email": "y.bala2.in@gmail.com"
     }
   },
-  "updatedAt": "2026-12-28T15:05:04Z",
+  "updatedAt": "2026-12-28T16:03:48Z",
   "syncSource": "youtube-rss",
   "excludedVideoIds": [
     "fQyB2XQ0is0"
   ],
   "videos": [
+    {
+      "id": "Zb5Kwxl_yy4",
+      "title": "Jujutsu kaisen",
+      "rawTitle": "Jujutsu kaisen ❤️‍🔥✨ #jjk #gojo #satorugojo #jujutsukaisen #anime #amv #amvedit #animeedit",
+      "series": "Jujutsu Kaisen",
+      "category": "jjk",
+      "views": 7,
+      "viewsLabel": "7",
+      "likes": 1,
+      "duration": "Short",
+      "publishedAt": "2026-12-28",
+      "publishedLabel": "Dec 28, 2026",
+      "badge": "Latest",
+      "tags": [
+        "#jjk",
+        "#gojo",
+        "#satorugojo",
+        "#jujutsukaisen"
+      ]
+    },
+    {
+      "id": "MuwggxpM97o",
+      "title": "Attack on Titan",
+      "rawTitle": "Attack on Titan ❤️‍🔥✨ #attackontitan #aot #edit #anime #amv #amvedit #mikasa #levi #leviackerman",
+      "series": "Attack on Titan",
+      "category": "aot",
+      "views": 6,
+      "viewsLabel": "6",
+      "likes": 1,
+      "duration": "Short",
+      "publishedAt": "2026-12-28",
+      "publishedLabel": "Dec 28, 2026",
+      "badge": "",
+      "tags": [
+        "#attackontitan",
+        "#aot",
+        "#edit",
+        "#anime"
+      ]
+    },
     {
       "id": "UfvgqWn1flo",
       "title": "Tanjiro",
@@ -51,7 +91,7 @@
       "duration": "Short",
       "publishedAt": "2026-12-27",
       "publishedLabel": "Dec 27, 2026",
-      "badge": "Latest",
+      "badge": "",
       "tags": [
         "#amv",
         "#anime",
@@ -65,8 +105,8 @@
       "rawTitle": "Gojo Vs. Sukuna AMV Edit 💥❤️‍🔥📈 #gojo #sukuna #amv #jjk #jujutsukaisen #edit",
       "series": "Jujutsu Kaisen",
       "category": "jjk",
-      "views": 363,
-      "viewsLabel": "363",
+      "views": 368,
+      "viewsLabel": "368",
       "likes": 24,
       "duration": "Short",
       "publishedAt": "2026-12-26",
