@@ -15,16 +15,16 @@
     "milestonePostUrl": "https://www.youtube.com/post/UgkxkKt58My2wrxXk-R0AeGX48xXO48vsWM1",
     "milestoneLabel": "1,000+ Subscribers",
     "stats": {
-      "subscribers": "1.21K",
-      "subscribersNumeric": 1210,
+      "subscribers": "1.22K",
+      "subscribersNumeric": 1220,
       "subscribersRingPercent": 81,
-      "totalViews": "13,646",
-      "totalViewsNumeric": 13646,
-      "totalViewsRingPercent": 91,
+      "totalViews": "14,648",
+      "totalViewsNumeric": 14648,
+      "totalViewsRingPercent": 98,
       "totalLikes": "1.3K+",
-      "totalLikesNumeric": 1358,
+      "totalLikesNumeric": 1371,
       "totalLikesRingPercent": 91,
-      "videoCount": 13
+      "videoCount": 14
     },
     "socials": {
       "youtube": "https://www.youtube.com/@xivii.1m",
@@ -33,25 +33,45 @@
       "email": "y.bala2.in@gmail.com"
     }
   },
-  "updatedAt": "2026-12-29T13:19:15Z",
+  "updatedAt": "2026-12-29T15:02:24Z",
   "syncSource": "youtube-rss",
   "excludedVideoIds": [
     "fQyB2XQ0is0"
   ],
   "videos": [
     {
+      "id": "SE4SyZlo8iU",
+      "title": "Darling in the franxx: Zero two",
+      "rawTitle": "Darling in the franxx: Zero two 💗✨ #02 #darlinginthefranxxedits #amv #anime #amvedit #zerotwo",
+      "series": "Anime",
+      "category": "anime",
+      "views": 16,
+      "viewsLabel": "16",
+      "likes": 6,
+      "duration": "Short",
+      "publishedAt": "2026-12-29",
+      "publishedLabel": "Dec 29, 2026",
+      "badge": "Latest",
+      "tags": [
+        "#02",
+        "#darlinginthefranxxedits",
+        "#amv",
+        "#anime"
+      ]
+    },
+    {
       "id": "Zb5Kwxl_yy4",
       "title": "Jujutsu kaisen",
       "rawTitle": "Jujutsu kaisen ❤️‍🔥✨ #jjk #gojo #satorugojo #jujutsukaisen #anime #amv #amvedit #animeedit",
       "series": "Jujutsu Kaisen",
       "category": "jjk",
-      "views": 570,
-      "viewsLabel": "570",
+      "views": 685,
+      "viewsLabel": "685",
       "likes": 68,
       "duration": "Short",
       "publishedAt": "2026-12-28",
       "publishedLabel": "Dec 28, 2026",
-      "badge": "Latest",
+      "badge": "",
       "tags": [
         "#jjk",
         "#gojo",
@@ -105,9 +125,9 @@
       "rawTitle": "Gojo Vs. Sukuna AMV Edit 💥❤️‍🔥📈 #gojo #sukuna #amv #jjk #jujutsukaisen #edit",
       "series": "Jujutsu Kaisen",
       "category": "jjk",
-      "views": 834,
-      "viewsLabel": "834",
-      "likes": 141,
+      "views": 931,
+      "viewsLabel": "931",
+      "likes": 148,
       "duration": "Short",
       "publishedAt": "2026-12-26",
       "publishedLabel": "Dec 26, 2026",
@@ -125,8 +145,8 @@
       "rawTitle": "Demonslayer AMV edit ❤️‍🔥✨ #anime #amv #amvedit #akaza #kokushibo #tanjiro #nezuko #demonslayer",
       "series": "Demon Slayer",
       "category": "demon-slayer",
-      "views": 898,
-      "viewsLabel": "898",
+      "views": 927,
+      "viewsLabel": "927",
       "likes": 25,
       "duration": "Short",
       "publishedAt": "2026-12-26",
