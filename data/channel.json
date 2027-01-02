@@ -22,9 +22,9 @@
       "totalViewsNumeric": 23573,
       "totalViewsRingPercent": 94,
       "totalLikes": "2.5K+",
-      "totalLikesNumeric": 2585,
+      "totalLikesNumeric": 2586,
       "totalLikesRingPercent": 52,
-      "videoCount": 17
+      "videoCount": 18
     },
     "socials": {
       "youtube": "https://www.youtube.com/@xivii.1m",
@@ -33,12 +33,32 @@
       "email": "y.bala2.in@gmail.com"
     }
   },
-  "updatedAt": "2027-01-02T08:57:55Z",
+  "updatedAt": "2027-01-02T13:04:50Z",
   "syncSource": "youtube-rss",
   "excludedVideoIds": [
     "fQyB2XQ0is0"
   ],
   "videos": [
+    {
+      "id": "e0OFSKGBzLw",
+      "title": "Solo Leveling Edit",
+      "rawTitle": "AMV 💗✨ #amv #anime #gojo #demonslayer # #jjk #jujutsukaisen #animeedit #amvedit #edit #sololeveling",
+      "series": "Solo Leveling",
+      "category": "solo-leveling",
+      "views": 2,
+      "viewsLabel": "2",
+      "likes": 1,
+      "duration": "Short",
+      "publishedAt": "2027-01-02",
+      "publishedLabel": "Jan 2, 2027",
+      "badge": "Latest",
+      "tags": [
+        "#amv",
+        "#anime",
+        "#gojo",
+        "#demonslayer"
+      ]
+    },
     {
       "id": "4L83RmlUSmM",
       "title": "Jujutsu kaisen",
@@ -51,7 +71,7 @@
       "duration": "Short",
       "publishedAt": "2026-12-31",
       "publishedLabel": "Dec 31, 2026",
-      "badge": "Latest",
+      "badge": "",
       "tags": [
         "#jjk",
         "#gojo",
